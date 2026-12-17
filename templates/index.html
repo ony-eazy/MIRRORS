@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- ===== PAGE SETUP / METADATA ===== -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MIRRORS</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="darkywarm">
+
+        <!-- ===== WELCOME SECTION (landing screen) ===== -->
+        <div class="container" id ="welcome_section">
+            <h1>Welcome to MIRRORS</h1>
+            <p id="subtitle"></p>
+            <button class="about_link"onclick="openAbout()">ABOUT</button>
+            <button onclick="window.location.href='/question'">BEGIN</button>
+        </div>
+
+        <script src = "{{ url_for('static', filename='script.js') }}"></script>
+
+        <!-- ===== ABOUT POPUP (hidden until ABOUT is clicked) ===== -->
+        <div id="about_popup" class="popup_overlay" style="display:none;">
+            <div class="popup_deetz">
+                <h2>What is MIRRORS?</h2>
+                <p>MIRRORS is a space to see yourself clearly. Through a series of honest, intentional questions — you'll discover patterns about who you are, what you carry, and what you might be made for.</p>
+                <p>This isn't a personality test. It isn't therapy. It's a quiet space where the questions matter more than the answers.</p>
+                <p>When you're ready — click Begin and meet yourself.</p>                
+                <button onclick="closeAbout()">Close</button>
+            </div>
+
+        </div>
+    </body>
+</html>

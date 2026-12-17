@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body class="warmylight">
+
+    <h1 id="mirror_title" class="fade-text" style="opacity:0;">MIRRORS</h1>
+
+    <div id="lets_begin" class="fade-text" style="display:none; opacity:0">
+        <p>Let's begin with some questions!</p>
+    </div>
+
+    <div id="name_Section" class="container" style="display:none">
+        <p id="subtitle_Q"></p>
+        <div id="input_row">
+        <textarea id="nameInput" placeholder=""></textarea>
+        <button id="enterBtn" onclick="saveName()">Enter</button>
+        </div>
+    </div>
+
+<div id="Acknowledgement" class="fade-text" style="display:none; opacity:0">
+    <p></p>
+</div>
+<div id="age_section" style="display:none; opacity:0">
+    <p id="age_Q"></p>
+    <button onclick="selectAge('18-29')" style="opacity: 0;">18-29</button>
+    <button onclick="selectAge('30-40')" style="opacity: 0;">30-40</button>
+    <button onclick="selectAge('41-50')" style="opacity: 0;">41-50</button>
+    <button onclick="selectAge('51-60')" style="opacity: 0;">51-60</button>
+    <button onclick="selectAge('60+')" style="opacity: 0;">60+</button>
+</div>
+<div id="life_stage_section" style="display:none; opacity:0">
+    <p id="life_stage_Q"></p>
+    <div id="life_stage_buttons"></div>
+</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <div class="safety_note">
+        <p>If you're struggling, you're not alone. Text or call <strong>988</strong>anytime!</p>
+    </div>
+    <div id="something_else_section" style ="display:none; opacity:0">
+        <p id="something_else_Q"></p>
+        <div id="else_input_row">
+        <textarea id="elseInput" placeholder="Tell me..."></textarea>
+        <button id="elseBtn" onclick="submitSomethingElse()">Enter</button>
+        </div>
+    </div>
+</body>
+</html>

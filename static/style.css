@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== THEMES: dark (darkywarm) and light (warmylight) body styles ===== */
+.darkywarm {
+    background-color: #0d0d0d;
+    color: #f0e6d3;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.warmylight{
+    background-color: #f0e6d3;
+    color: #0d0d0d;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+/* Breathing glow behind everything */
+.darkywarm body::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(244, 244, 242, 0.04) 0%, transparent 70%);
+    animation: breathe 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.warmylight body::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(13, 13, 13, 0.04) 0%, transparent 70%);
+    animation: breathe 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Fade in everything */
+ .darkywarm .container {
+    text-align: center;
+    padding: 40px;
+    animation: fadeIn 2.5s ease-out forwards;
+    position: relative;
+    z-index: 1;
+}
+
+.warmylight .container {
+    text-align: center;
+    padding: 40px;
+    animation: fadeIn 2.5s ease-out forwards;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading */
+.darkywarm h1 {
+    font-size: 64px;
+    font-weight: 300;
+    letter-spacing: 12px;
+    margin-bottom: 16px;
+}
+
+.warmylight h1 {
+    font-family: 'cursive', serif;
+    font-size: 34px;
+    font-weight: 300;
+    letter-spacing: 12px;
+    margin-bottom: 16px;
+    align-items: last baseline;
+    justify-content: left;
+    position: relative;
+    text-transform: none;
+    text-align: inherit;
+}
+
+/* Paragraph */
+.darkywarm p {
+    font-size: 18px;
+    opacity: 0.7;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    min-height: 28px
+}
+
+.warmylight p {
+    font-size: 18px;
+    opacity: 0.7;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    min-height: 28px
+}
+
+/* ===== BUTTONS (base styles per theme) ===== */
+.darkywarm button {
+    background: transparent;
+    color: #f0e6d3;
+    border: 1px solid #f0e6d3;
+    padding: 14px 48px;
+    font-size: 14px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 3s ease-in-out infinite;
+    opacity: 0;
+    animation: pulse 3s ease-in-out infinite, appearLate 2.5s ease 5s forwards;
+}
+
+.warmylight button {
+    background: transparent;
+    color: #0d0d0d;
+    border: 1px solid #0d0d0d;
+    padding: 10px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 3s ease-in-out infinite;
+    opacity: 0;
+    animation: pulse 3s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(240, 230, 211, 0.15); }
+    50% { box-shadow: 0 0 0 8px rgba(240, 230, 211, 0); }
+}
+
+@keyframes appearLate {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===== BUTTON HOVER STATES ===== */
+.darkywarm button:hover {
+    background: #f0e6d3;
+    color: #0d0d0d;
+}
+
+.warmylight button:hover {
+    background: #0d0d0d;
+    color: #f0e6d3;
+}
+
+/* Particles */
+.darkywarm .particle {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: rgba(240, 230, 211, 0.3);
+    border-radius: 50%;
+    animation: float linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.warmylight .particle {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: rgba(13, 13, 13, 0.3);
+    border-radius: 50%;
+    animation: float linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(30px); opacity: 0; }
+}
+
+/* ===== FADE-TEXT HELPER (used by intro sequence) ===== */
+.fade-text {
+    transition: opacity 1s ease;
+    text-align: center;
+}
+
+/* ===== TEXTAREA (name / free-text inputs) ===== */
+.warmylight textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #0d0d0d;
+    width: 40%;
+    padding: 8px;
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+    color: #0d0d0d;
+    outline: none;
+    resize: none;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ===== INTRO SEQUENCE ELEMENTS (title, "let's begin") ===== */
+#mirror_title {
+    transition: opacity 3s ease;
+    text-align: center;
+}
+
+#lets_begin {
+    transition: opacity 3s ease;
+    text-align: center;
+}
+
+/* ===== NAME SECTION + ACKNOWLEDGEMENT ===== */
+#name_Section {
+    transition: opacity 1s ease;
+}
+
+#Acknowledgement {
+    transition: opacity 1s ease;
+    text-align: center;
+}
+
+/* ===== NAME INPUT ROW (input + enter button) ===== */
+#enterBtn {
+    animation: none !important;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#nameInput{
+    animation: none !important;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* ===== SOMETHING-ELSE INPUT (start hidden, revealed after the question types) ===== */
+#elseInput {
+    animation: none !important;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+ 
+#elseBtn {
+    animation: none !important;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#input_row{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ===== AGE SECTION ===== */
+#age_section {
+    flex-direction: column;
+    gap: 16px;
+    display: flex;
+    align-items: center;
+}
+
+#age_section button {
+    padding: 12px 24px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    width: 200px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ===== WELCOME SECTION (landing page) ===== */
+#welcome_section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+#welcome_section button {
+    padding: 14px 48px;
+    width: 180px;
+}
+
+/* ===== ABOUT LINK (subtle text button) ===== */
+.darkywarm .about_link {
+    background: transparent;
+    border: none;
+    color: #f0e6d3;
+    padding: 6px;
+    font-size: 11px;
+    width: auto;
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: none;
+    box-shadow: none;
+    transition: opacity 0.3s ease;
+}
+
+.darkywarm .about_link:hover {
+    opacity: 1;
+    background: transparent;
+    color:#f0e6d3;
+}
+
+/* ===== ABOUT POPUP (overlay + card) ===== */
+.popup_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup_deetz {
+    background: #0d0d0d;
+    color: #f0e6d3;
+    border: 10px solid #f0e6d3;
+    padding: 40px;
+    max-width: 500px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.popup_deetz h2 {
+    font-size: 28px;
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+}
+
+.popup_deetz p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+    text-align: center;
+}
+
+.popup_deetz button {
+    margin-top: 20px;
+    padding: 10px 30px;
+    background: transparent;
+    color: #f0e6d3;
+    border: 1px solid #f0e6d3;
+    cursor: pointer;
+}
+
+/* ===== SAFETY NOTE (crisis line at bottom) ===== */
+.safety_note {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    opacity: 0.5;
+    z-index: 50;
+    transition: opacity 0.5s ease;
+}
+.safety_note:hover {
+    opacity: 1;
+}
+.safety_note p {
+    font-size: 14px;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+.safety_note strong {
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: red;
+}
+
+/* ===== LIFE STAGE SECTION ===== */
+#life_stage_section{
+    transition: opacity 1s ease;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+#life_stage_buttons{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+#life_stage_buttons button {
+    padding: 14px 24px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    width: 200px;
+    font-weight: 500;
+    opacity: 0;
+}
